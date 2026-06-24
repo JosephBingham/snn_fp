@@ -1,0 +1,41 @@
+name: cifar100_wide_vggsnn
+out_dir: ./results/cifar100_wide_vggsnn
+seeds: [0, 1, 2, 3, 4]
+
+data:
+  name: cifar100
+  root: ./data
+  num_workers: 8
+  target_num_classes: 20
+  target_samples_per_class: 100
+  target_seed: 1234
+  autoaugment: true
+  cutout: 16
+
+snn:
+  architecture: wide_vggsnn
+  widening_factor: 2
+  time_steps: 4
+  beta: 0.9
+  threshold: 0.5
+  surrogate: fast_sigmoid
+  surrogate_slope: 25.0
+
+train:
+  epochs: 300
+  batch_size: 64
+  lr: 5.0e-3          # AdamW at 5e-3: same recipe that gave 53% on the narrow VGG
+  weight_decay: 5.0e-4
+  optimizer: adamw    # AdamW is far more robust to LR choice than SGD for SNNs
+  momentum: 0.9
+  scheduler: cosine
+  warmup_epochs: 5
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  loss_type: ce
+  tet_lambda: 0.05
+
+pruning:
+  sparsities: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  scope: global
+  fine_tune: false

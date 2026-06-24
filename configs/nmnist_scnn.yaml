@@ -1,0 +1,37 @@
+name: nmnist_scnn
+out_dir: ./results/nmnist_scnn
+seeds: [0, 1, 2, 3, 4]
+
+data:
+  name: nmnist
+  root: ./data
+  num_workers: 4
+  target_num_classes: 3          # 3 of 10 digit classes per "device"
+  target_samples_per_class: 200
+  target_seed: 1234
+
+snn:
+  architecture: scnn
+  time_steps: 20                 # N-MNIST has rich temporal structure; T=20 is standard
+  beta: 0.9                      # slow decay — essential for trainability (same fix as CIFAR-100)
+  threshold: 0.5                 # lower threshold — neurons fire more easily
+  surrogate: fast_sigmoid
+  surrogate_slope: 25.0
+
+train:
+  epochs: 100                    # N-MNIST converges quickly; 100 is generous
+  batch_size: 128
+  lr: 5.0e-3                     # AdamW at 5e-3 — same recipe as CIFAR-100
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  scheduler: cosine
+  warmup_epochs: 5
+  label_smoothing: 0.0           # 10 classes, no smoothing needed
+  grad_clip: 1.0
+  loss_type: ce
+  tet_lambda: 0.05
+
+pruning:
+  sparsities: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  scope: global
+  fine_tune: false

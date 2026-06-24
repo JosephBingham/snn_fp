@@ -1,0 +1,29 @@
+method,sparsity,top1_mean,top1_std,n_seeds,top1_fmt
+Magnitude-only  $|w_{ij}|$,0.1,0.065,0.03365449449924928,5,6.5±3.4%
+Magnitude-only  $|w_{ij}|$,0.2,0.030000000000000006,0.027386127875258306,5,3.0±2.7%
+Magnitude-only  $|w_{ij}|$,0.3,0.030000000000000006,0.027386127875258306,5,3.0±2.7%
+Magnitude-only  $|w_{ij}|$,0.4,0.030000000000000006,0.027386127875258306,5,3.0±2.7%
+Magnitude-only  $|w_{ij}|$,0.5,0.02,0.027386127875258306,5,2.0±2.7%
+Magnitude-only  $|w_{ij}|$,0.6,0.02,0.027386127875258306,5,2.0±2.7%
+Magnitude-only  $|w_{ij}|$,0.7,0.01,0.0223606797749979,5,1.0±2.2%
+Magnitude-only  $|w_{ij}|$,0.8,0.0,0.0,5,0.0±0.0%
+Magnitude-only  $|w_{ij}|$,0.9,0.01,0.0223606797749979,5,1.0±2.2%
+Spike-count-only  $\sum_t s_i$,0.1,0.6506000000000001,0.009296504719516933,5,65.1±0.9%
+Spike-count-only  $\sum_t s_i$,0.2,0.6498,0.01286759495787773,5,65.0±1.3%
+Spike-count-only  $\sum_t s_i$,0.3,0.6416999999999999,0.019214577799160734,5,64.2±1.9%
+Spike-count-only  $\sum_t s_i$,0.4,0.5276,0.02163446324732832,5,52.8±2.2%
+Spike-count-only  $\sum_t s_i$,0.5,0.014099999999999998,0.012456925784478287,5,1.4±1.2%
+Spike-count-only  $\sum_t s_i$,0.6,0.0,0.0,5,0.0±0.0%
+Spike-count-only  $\sum_t s_i$,0.7,0.0,0.0,5,0.0±0.0%
+Spike-count-only  $\sum_t s_i$,0.8,0.0,0.0,5,0.0±0.0%
+Spike-count-only  $\sum_t s_i$,0.9,0.0,0.0,5,0.0±0.0%
+Activation-energy  $|w_{ij}|\cdot\sum_t s_i$  (FP-SNN),0.0,0.6503,0.010633672930836264,5,65.0±1.1%
+Activation-energy  $|w_{ij}|\cdot\sum_t s_i$  (FP-SNN),0.1,0.6504,0.010731961610069242,5,65.0±1.1%
+Activation-energy  $|w_{ij}|\cdot\sum_t s_i$  (FP-SNN),0.2,0.6479,0.010412732590439436,5,64.8±1.0%
+Activation-energy  $|w_{ij}|\cdot\sum_t s_i$  (FP-SNN),0.3,0.6493,0.012657013865837393,5,64.9±1.3%
+Activation-energy  $|w_{ij}|\cdot\sum_t s_i$  (FP-SNN),0.4,0.6471,0.014821437177278041,5,64.7±1.5%
+Activation-energy  $|w_{ij}|\cdot\sum_t s_i$  (FP-SNN),0.5,0.6359,0.017650779019635375,5,63.6±1.8%
+Activation-energy  $|w_{ij}|\cdot\sum_t s_i$  (FP-SNN),0.6,0.518,0.028126944377233717,5,51.8±2.8%
+Activation-energy  $|w_{ij}|\cdot\sum_t s_i$  (FP-SNN),0.7,0.1269,0.020085442489524593,5,12.7±2.0%
+Activation-energy  $|w_{ij}|\cdot\sum_t s_i$  (FP-SNN),0.8,0.0013,0.002387467277262664,5,0.1±0.2%
+Activation-energy  $|w_{ij}|\cdot\sum_t s_i$  (FP-SNN),0.9,0.0,0.0,5,0.0±0.0%
